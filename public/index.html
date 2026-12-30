@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tes Kamera & MediaPipe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <h1>Tes Kamera &amp; Library Isyarat</h1>
+          <p class="subtitle">MediaPipe HandLandmarker + FaceLandmarker (Tanpa LLM)</p>
+        </div>
+        <span id="statusBadge" class="badge badge-idle">Memeriksa backend...</span>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <div class="camera-wrap">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="liveGesture" class="gesture-pill">Kamera mati</div>
+          </div>
+
+          <div class="controls">
+            <button id="btnStart" class="btn btn-primary">Mulai Kamera</button>
+            <button id="btnStop" class="btn" disabled>Hentikan</button>
+            <label class="mode-switch">
+              <span>Mode:</span>
+              <select id="modeSelect">
+                <option value="santai">Santai</option>
+                <option value="formal">Formal</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="status-row">
+            <label class="checkbox-label">
+              <input id="showHands" type="checkbox" checked />
+              Tangan: <strong id="handState">-</strong>
+            </label>
+            <label class="checkbox-label">
+              <input id="showFace" type="checkbox" checked />
+              Wajah: <strong id="faceState">-</strong>
+            </label>
+          </div>
+
+          <div class="legend">
+            <strong>Pose uji cepat (rule-based):</strong>
+            <ul>
+              <li><span>5 jari terbuka</span> → HALO</li>
+              <li><span>1 jari (telunjuk)</span> → SAYA</li>
+              <li><span>2 jari (V)</span> → MAU</li>
+              <li><span>Hanya jempol</span> → MINUM</li>
+              <li><span>3 jari</span> → BANTU</li>
+              <li><span>4 jari (jempol lipat)</span> → TOLONG</li>
+              <li><span>Kepalan tangan</span> → TERIMA KASIH</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="block">
+            <label>Ekspresi Wajah Terdeteksi (Live)</label>
+            <div id="expressionBox" class="token-box">
+              <span class="muted">Menunggu kamera / model wajah...</span>
+            </div>
+          </div>
+
+          <div class="block">
+            <label>Buffer Token Mentah (otomatis kirim setelah jeda 2,5 dtk)</label>
+            <div id="tokenBuffer" class="token-box">
+              <span class="muted">Belum ada token...</span>
+            </div>
+            <div class="actions">
+              <button id="btnSmooth" class="btn btn-primary">Gabungkan Sekarang</button>
+              <button id="btnClear" class="btn">Hapus Buffer</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="output-head">
+              <label>Hasil Kalimat (Rule-Based)</label>
+              <span id="latencyInfo" class="muted"></span>
+            </div>
+            <p id="outputSentence" class="output-box">Menunggu input...</p>
+            <div class="actions">
+              <button id="btnSpeak" class="btn" disabled>Bacakan Ulang</button>
+              <label class="checkbox-label">
+                <input id="autoSpeak" type="checkbox" checked />
+                Otomatis baca suara
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
